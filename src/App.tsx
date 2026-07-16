@@ -1,14 +1,9 @@
 import { useState, useEffect } from "react";
 import NoteCard from "./components/NoteCard";
 import NoteForm from "./components/NoteForm";
-
-type Note = {
-  id: number;
-  topic: string;
-  title: string;
-  summary: string;
-  content: string;
-};
+import NoteDetail from "./components/NoteDetail";
+import TopicFilter from "./components/TopicFilter";
+import type { Note } from "./types/note";
 
 const initialNotes: Note[] = [
   {
@@ -142,6 +137,12 @@ function App() {
         onSubmit={handleSaveNote}
       />
 
+      <TopicFilter
+        topics={topics}
+        selectedTopic={selectedTopic}
+        onSelectTopic={setSelectedTopic}
+      />
+
       {
         filteredNotes.map((note) => (
           <NoteCard
@@ -163,11 +164,12 @@ function App() {
       }
       {
         selectedNote !== null && (
-          <section>
-            <p>{selectedNote.topic}</p>
-            <h2>{selectedNote.title}</h2>
-            <p>{selectedNote.content}</p>
-          </section>
+          <NoteDetail
+            topic={selectedNote.topic}
+            title={selectedNote.title}
+            content={selectedNote.content}
+            onClose={() => setSelectedNote(null)}
+          />
         )
       }
     </main >
